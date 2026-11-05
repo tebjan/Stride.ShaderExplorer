@@ -244,3 +244,8 @@ ModelManifest.xml
 /SyntaxHighlightBox/.hg_archival.txt
 /SyntaxHighlightBox/.hgtags
 /SyntaxHighlightBox/.hgignore
+# agent tools (local state)
+.claude/settings.local.json
+.claude/worktrees/
+.claude/scheduled_tasks.lock
+CLAUDE.local.md
