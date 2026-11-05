@@ -38,64 +38,9 @@ stride-shader-tools/
 4. Language server auto-discovers shaders (NuGet, vvvv, workspace)
 5. Ready!
 
-## Implementation phases
+## Status
 
-### Phase 1: Extension Scaffold (complete)
-- [x] Create VS Code extension project with `yo code`
-- [x] Create TextMate grammar for SDSL (reference YounessKafia's patterns)
-- [x] Register `.sdsl` file association and icon
-- [x] Create C# Language Server project with OmniSharp.Extensions.LanguageServer
-- [x] Implement .NET SDK detection and launch logic
-- [x] Wire up extension ↔ language server communication (stdio)
-- [ ] Test: extension activates, syntax highlighting works
-
-### Phase 2: Core Language Server (complete)
-- [x] Port `EffectUtils.cs` from ShaderExplorer (as ShaderParser service)
-- [x] Port `ParsedShader.cs` from ShaderExplorer (as ParsedShader class)
-- [x] Implement `TextDocumentSyncHandler` (track open files)
-- [x] Implement basic `CompletionHandler` (keywords, HLSL intrinsics, base shaders)
-- [x] Implement `HoverHandler` (type info, method signatures)
-- [x] Implement `DiagnosticsPublisher` (parse errors as VS Code problems)
-
-### Phase 3: Semantic Intelligence
-- [ ] Build `ShaderWorkspace` - index all shaders in workspace + NuGet + vvvv
-- [ ] Implement `InheritanceResolver` - trace full hierarchy
-- [ ] Enhance completions: inherited members, streams, compositions
-- [ ] Implement context-aware completions (after `:` vs in method body)
-- [ ] Implement `DefinitionHandler` (go-to-definition across files)
-- [ ] Implement `ReferencesHandler` (find all references)
-- [ ] Implement `SemanticTokensHandler` (inheritance-aware colors)
-
-### Phase 4: Sidebar Panels
-- [ ] Create Webview-based Inheritance Tree panel
-- [ ] Create Member Explorer panel (variables, methods, streams)
-- [ ] Implement bidirectional navigation (click → jump to code)
-- [ ] Add breadcrumb navigation
-
-### Phase 5: RenderDoc Debugger Integration
-- [ ] Research Stride's EffectCompiler HLSL generation
-- [ ] Design source map format: `{ hlslLine → (sdslFile, sdslLine) }`
-- [ ] Hook into Stride compilation to emit source maps
-- [ ] Create VS Code debug configuration for RenderDoc
-- [ ] Build Debug Adapter Protocol (DAP) server
-- [ ] Implement breakpoint translation (SDSL ↔ HLSL)
-- [ ] Create debugger UI panel with variable inspection
-- [ ] Add vector watch visualization (3D vectors in panel)
-
-### Phase 6: AI Integration
-- [ ] Build `ContextBuilder` - extract shader context for AI prompts
-- [ ] Integrate Claude API
-- [ ] Implement inline completion provider (ghost text suggestions)
-- [ ] Create AI chat webview panel
-- [ ] Build "What can I add?" suggestions engine
-- [ ] Add shader optimization suggestions
-
-### Phase 7: Polish
-- [ ] Live preview integration (if feasible with Stride)
-- [ ] Performance hints panel
-- [ ] Snippet library (fresnel, PBR, noise patterns)
-- [ ] Refactoring tools (rename, extract method, extract composition)
-- [ ] Code metrics (texture samples, ALU ops, branching)
+Current status per feature is tracked in `VSCode/PROGRESS.md`. The language server has completion, hover, definition, signature help, semantic tokens, code actions, an inheritance resolver and a shader workspace index; the extension has webview panels and a debug folder. Remaining roadmap areas: RenderDoc debugger integration with HLSL to SDSL source maps, AI integration (context builder, inline completion, chat panel), and polish (live preview, performance hints, snippets, refactorings, code metrics).
 
 ## Future ideas
 
